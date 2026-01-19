@@ -2,6 +2,11 @@ build:
   docker:
     web: Dockerfile
 
+run:
+  web: >
+    sh -c "export GITEA__server__HTTP_PORT=$PORT &&
+           exec /usr/local/bin/docker-entrypoint.sh"
+
 # run:
 #   web: >
 #     sh -c "
