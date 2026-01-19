@@ -1,0 +1,15 @@
+build:
+  docker:
+    web: Dockerfile
+
+run:
+  web: >
+    sh -c "
+    mkdir -p /data/gitea &&
+    /usr/bin/entrypoint web
+    "
+
+setup:
+  addons:
+    - plan: heroku-postgresql
+      as: DATABASE
